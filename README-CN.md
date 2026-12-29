@@ -8,19 +8,17 @@
 
 ## 安装
 
-0.3.0 保留了原有的 Maven 坐标和 Java 包名。两个版本均要求 Android 7.0（`minSdk 24`）、`compileSdk 37` 和 AGP 9.1.0 或更高版本。升级旧项目时，请先检查最低系统版本。
+AndroidWM 已发布到 Maven Central。如果项目已配置 `google()` 和 `mavenCentral()`，可直接添加依赖。
 
-在 `settings.gradle` 或 `settings.gradle.kts` 的仓库列表中加入 AndroidWM 的公开 Maven 仓库。无需 JCenter 或访问令牌。
+从 GitHub Maven 仓库迁移时，将依赖中的 `com.huangyz0918` 替换为 `io.github.huangyz0918`，并移除 AndroidWM 专用仓库。不要同时引入新旧坐标，以免出现重复类。0.3.0 的 AAR 和 Java 包名保持不变。
+
+两个版本均要求 Android 7.0（`minSdk 24`）、`compileSdk 37` 和 AGP 9.1.0 或更高版本。升级旧项目时，请先检查最低系统版本。
 
 ```gradle
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://raw.githubusercontent.com/huangyz0918/AndroidWM/maven/")
-            content { includeGroup("com.huangyz0918") }
-        }
     }
 }
 ```
@@ -29,8 +27,8 @@ dependencyResolutionManagement {
 
 ```gradle
 dependencies {
-    implementation("com.huangyz0918:androidwm:0.3.0")
-    // implementation("com.huangyz0918:androidwm-light:0.3.0")
+    implementation("io.github.huangyz0918:androidwm:0.3.0")
+    // implementation("io.github.huangyz0918:androidwm-light:0.3.0")
 }
 ```
 

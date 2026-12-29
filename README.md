@@ -8,19 +8,17 @@ A lightweight Android library for visible and invisible image watermarks. [ä¸­æ–
 
 ## Installation
 
-Version 0.3.0 keeps both Maven coordinates and Java packages. Both artifacts require Android 7.0 (`minSdk 24`), `compileSdk 37` and AGP 9.1.0 or later. Check your minimum supported Android version before upgrading.
+AndroidWM is available from Maven Central. If you already use `google()` and `mavenCentral()`, skip the repository setup.
 
-Add the public AndroidWM Maven repository in `settings.gradle` or `settings.gradle.kts`. No JCenter or access token is needed.
+To migrate from the GitHub Maven repository, replace `com.huangyz0918` with `io.github.huangyz0918` and remove the AndroidWM repository from your settings. Keep only one group for each artifact to avoid duplicate classes. The 0.3.0 AARs and Java packages are unchanged.
+
+Both artifacts require Android 7.0 (`minSdk 24`), `compileSdk 37` and AGP 9.1.0 or later. Check your minimum supported Android version before upgrading.
 
 ```gradle
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://raw.githubusercontent.com/huangyz0918/AndroidWM/maven/")
-            content { includeGroup("com.huangyz0918") }
-        }
     }
 }
 ```
@@ -29,8 +27,8 @@ Choose one dependency in your app module. The full library (`com.watermark.andro
 
 ```gradle
 dependencies {
-    implementation("com.huangyz0918:androidwm:0.3.0")
-    // implementation("com.huangyz0918:androidwm-light:0.3.0")
+    implementation("io.github.huangyz0918:androidwm:0.3.0")
+    // implementation("io.github.huangyz0918:androidwm-light:0.3.0")
 }
 ```
 

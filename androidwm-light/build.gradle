@@ -1,0 +1,9 @@
+plugins {
+    id 'com.android.library'
+}
+
+apply from: rootProject.file('gradle/library.gradle')
+
+android {
+    namespace = 'com.watermark.androidwm_light'
+}

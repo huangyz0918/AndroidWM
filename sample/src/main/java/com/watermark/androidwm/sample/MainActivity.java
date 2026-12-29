@@ -30,7 +30,6 @@ import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.Toast;
 
-import com.bumptech.glide.Glide;
 import com.watermark.androidwm.WatermarkDetector;
 import com.watermark.androidwm.bean.WatermarkPosition;
 import com.watermark.androidwm.task.DetectionReturnValue;
@@ -51,7 +50,6 @@ import timber.log.Timber;
  */
 public class MainActivity extends AppCompatActivity {
 
-    private RadioButton mode_single;
     private RadioButton mode_tile;
     private RadioButton mode_invisible;
     private Button btnAddText;
@@ -77,7 +75,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        mode_single = findViewById(R.id.mode_single);
         mode_tile = findViewById(R.id.mode_tile);
         mode_invisible = findViewById(R.id.mode_invisible);
         btnAddImg = findViewById(R.id.btn_add_image);
@@ -199,8 +196,7 @@ public class MainActivity extends AppCompatActivity {
 
         // reload the background.
         btnClear.setOnClickListener((View v) -> {
-            Glide.with(this).load(R.drawable.test2)
-                    .into(backgroundView);
+            backgroundView.setImageResource(R.drawable.test2);
             watermarkView.setVisibility(View.GONE);
         });
 

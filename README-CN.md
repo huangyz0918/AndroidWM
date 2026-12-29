@@ -1,28 +1,42 @@
-# AndroidWM 
- [![Codacy Badge](https://api.codacy.com/project/badge/Grade/7f8e55520309410a95f71b54cfe8c381)](https://app.codacy.com/app/huangyz0918/AndroidWM?utm_source=github.com&utm_medium=referral&utm_content=huangyz0918/AndroidWM&utm_campaign=Badge_Grade_Dashboard)
-[![wiki](https://img.shields.io/badge/wiki-chinese-blue.svg)](https://github.com/huangyz0918/AndroidWM/blob/master/wikis/WIKI-CN.md) 
+# AndroidWM
+
+[![Android CI](https://github.com/huangyz0918/AndroidWM/actions/workflows/android.yml/badge.svg)](https://github.com/huangyz0918/AndroidWM/actions/workflows/android.yml) [![Release](https://img.shields.io/github/v/release/huangyz0918/AndroidWM)](https://github.com/huangyz0918/AndroidWM/releases/latest) [![wiki](https://img.shields.io/badge/wiki-chinese-blue.svg)](https://github.com/huangyz0918/AndroidWM/blob/master/wikis/WIKI-CN.md)
 
 一个轻量级的 Android 图片水印框架，支持隐形数字水印。 [English version](./README.md)
 
-<!--- ![](https://i.loli.net/2018/09/01/5b8aa948a2020.png) -->
-<!-- ![](https://github.com/huangyz0918/AndroidWM/blob/master/images/banner.svg) -->
-![](https://github.com/huangyz0918/AndroidWM/blob/master/images/logo.svg)
-<!--![](https://i.loli.net/2018/09/11/5b97dddb4e407.png) -->
+![AndroidWM](./images/logo.svg)
 
-# 下载与安装 
+## 安装
 
-### Gradle
-下载完整版本水印框架，支持隐形数字水印 (包大小: 1Mb):
+0.3.0 保留了原有的 Maven 坐标和 Java 包名。两个版本均要求 Android 7.0（`minSdk 24`）、`compileSdk 37` 和 AGP 9.1.0 或更高版本。升级旧项目时，请先检查最低系统版本。
+
+在 `settings.gradle` 或 `settings.gradle.kts` 的仓库列表中加入 AndroidWM 的公开 Maven 仓库。无需 JCenter 或访问令牌。
 
 ```gradle
-implementation 'com.huangyz0918:androidwm:0.2.3'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://raw.githubusercontent.com/huangyz0918/AndroidWM/maven/")
+            content { includeGroup("com.huangyz0918") }
+        }
+    }
+}
 ```
 
-下载轻量级版本，只支持可见图像水印 (包大小: 28Kb):
+在应用模块的 `dependencies` 中选择一个版本。完整版使用 `com.watermark.androidwm`，支持可见水印与 LSB 隐形水印。轻量版使用 `com.watermark.androidwm_light`，仅支持可见水印，不包含原生库。
 
 ```gradle
-implementation 'com.huangyz0918:androidwm-light:0.1.2'
+dependencies {
+    implementation("com.huangyz0918:androidwm:0.3.0")
+    // implementation("com.huangyz0918:androidwm-light:0.3.0")
+}
 ```
+
+下面的示例以完整版为准。轻量版默认保留原图大小，且没有 `setOrigin`。完整版默认把长边缩放到 1024 像素，可用 `WatermarkBuilder.create(context, bitmap, false)` 保留原图大小。
+
+[构建、测试和发布说明](./BUILDING.md)
 
 # 快速入门
 ### 新建一个水印图片
@@ -107,19 +121,14 @@ WatermarkImage watermarkImage = new WatermarkImage(this, R.drawable.image); // f
 ```java
     WatermarkBuilder
             .create(this, backgroundImageView) // .create(this, R.drawable.background)
-            .getWatermark()
+            .getWatermark();
 ```
 
 如果在水印构建器中你既没有加载文字水印也没有加载图片水印，那么处理过后的图片将保持原样，毕竟你啥也没干 :)
 
 ### 隐形水印 (测试版)
 
-androidwm 支持两种模式的隐形水印：
-
-- 空域 LSB 水印
-- 频域叠加水印
-
-你可以通过`WatermarkBuilder` 直接构造一个隐形水印，为了选择不同的隐形方式，可以使用布尔参数 `isLSB` 来区分它们 __(注：频域水印仍在开发中)__，而想要获取到构建成功的水印图片，你需要添加一个监听器：
+使用 `true` 选择 LSB 空域水印。回调返回的图片请按原尺寸保存为 PNG，缩放或 JPEG 压缩可能会破坏水印。频域模式（`false`）尚未完成。
 
 ```java
      WatermarkBuilder
@@ -140,12 +149,12 @@ androidwm 支持两种模式的隐形水印：
             });
 ```
 
-同理，检测隐形水印可以使用类`WatermarkDetector`，通过一个`create`方法获取到实例，同时传进去一张加过水印的图片。`.create`方法的第一个布尔参数是水印的种类(`isLSB`)，这决定了可检测水印的种类。
+用 `WatermarkDetector.create(inputBitmap, true)` 检测隐形水印。
 
 ```java
      WatermarkDetector
             .create(inputBitmap, true)
-            .detect(false, new DetectFinishListener() {
+            .detect(new DetectFinishListener() {
                 @Override
                 public void onSuccess(DetectionReturnValue returnValue) {
                        Bitmap watermarkImage = returnValue.getWatermarkBitmap();
@@ -184,4 +193,3 @@ LSB 隐形空域水印 Demo 动态图：
    limitations under the License.
 
 ```
-

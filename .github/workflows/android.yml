@@ -1,0 +1,105 @@
+name: Android
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;4.4.5"
+      - name: Check, assemble and stage Maven publications
+        run: ./gradlew check assembleRelease assembleDebugAndroidTest publish
+      - name: Check 16 KB alignment
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 sample/build/outputs/apk/release/*.apk
+          for abi in arm64-v8a x86_64; do
+            unzip -p androidwm/build/outputs/aar/androidwm-release.aar "jni/$abi/libWatermark.so" > "$RUNNER_TEMP/$abi.so"
+            readelf -lW "$RUNNER_TEMP/$abi.so" | awk '$1 == "LOAD" { n++; if (length($NF) < 6 || (length($NF) == 6 && $NF < "0x4000")) exit 1 } END { if (!n) exit 1 }'
+          done
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run Android instrumentation tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          arch: x86_64
+          script: ./gradlew connectedDebugAndroidTest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maven-repo
+          path: build/repo/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify tag and source
+        run: |
+          version=$(sed -n 's/^VERSION_NAME=//p' gradle.properties)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "v$version" ]]
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: maven-repo
+          path: staging
+      - name: Publish versioned Maven artifacts
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/maven; then
+            git switch --track origin/maven
+          else
+            git switch --orphan maven
+          fi
+          for module in androidwm androidwm-light; do
+            dest="com/huangyz0918/$module/$VERSION"
+            test -s "staging/$dest/$module-$VERSION.aar"
+            test -s "staging/$dest/$module-$VERSION.pom"
+            if [[ -d "$dest" ]]; then
+              diff -r "$dest" "staging/$dest"
+            else
+              mkdir -p "$dest"
+              cp -R "staging/$dest/." "$dest"
+              git add "$dest"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish AndroidWM $VERSION"
+            git push origin HEAD:maven
+          fi
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir assets
+          cp com/huangyz0918/*/"$VERSION"/*.{aar,pom,module,jar} assets/
+          (cd assets && sha256sum * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" assets/* --verify-tag --title "AndroidWM $VERSION" --generate-notes

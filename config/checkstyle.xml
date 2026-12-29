@@ -20,6 +20,10 @@
     </module>
     -->
 
+    <module name="LineLength">
+        <property name="max" value="200"/>
+    </module>
+
     <module name="TreeWalker">
 
         <!-- Checks for imports    -->
@@ -134,13 +138,6 @@
         <module name="Indentation">
         </module>
 
-        <!-- Checks for redundant exceptions declared in throws clause such as duplicates, unchecked exceptions or subclasses of another declared exception.
-          检查是否抛出了多余的异常
-        <module name="RedundantThrows">
-            <property name="logLoadErrors" value="true"/>
-            <property name="suppressLoadErrors" value="true"/>
-        </module>
-        -->
 
         <!--  Checks for overly complicated boolean expressions. Currently finds code like  if (b == true), b || true, !false, etc.
           检查boolean值是否冗余的地方
@@ -221,10 +218,6 @@
             <property name="max" value="19"/>
         </module>
 
-        <!-- 每行字符数 -->
-        <module name="LineLength">
-            <property name="max" value="200"/>
-        </module>
 
         <!-- Checks for long methods and constructors. max default 150行. max=300 设置长度300 -->
         <module name="MethodLength">

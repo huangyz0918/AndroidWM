@@ -1,27 +1,42 @@
-# AndroidWM 
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/7f8e55520309410a95f71b54cfe8c381)](https://app.codacy.com/app/huangyz0918/AndroidWM?utm_source=github.com&utm_medium=referral&utm_content=huangyz0918/AndroidWM&utm_campaign=Badge_Grade_Dashboard)[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fhuangyz0918%2FAndroidWM.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fhuangyz0918%2FAndroidWM?ref=badge_shield)  [![wiki](https://img.shields.io/badge/wiki-english-blue.svg)](https://github.com/huangyz0918/AndroidWM/blob/master/wikis/WIKI.md)
+# AndroidWM
 
-A lightweight android image watermark library that supports encrypted watermarks. [中文版本](./README-CN.md)
+[![Android CI](https://github.com/huangyz0918/AndroidWM/actions/workflows/android.yml/badge.svg)](https://github.com/huangyz0918/AndroidWM/actions/workflows/android.yml) [![Release](https://img.shields.io/github/v/release/huangyz0918/AndroidWM)](https://github.com/huangyz0918/AndroidWM/releases/latest) [![wiki](https://img.shields.io/badge/wiki-english-blue.svg)](https://github.com/huangyz0918/AndroidWM/blob/master/wikis/WIKI.md)
 
-<!--- ![](https://i.loli.net/2018/09/01/5b8aa948a2020.png) -->
-<!-- ![](https://github.com/huangyz0918/AndroidWM/blob/master/images/banner.svg) -->
-![](https://github.com/huangyz0918/AndroidWM/blob/master/images/logo.svg)
-<!--![](https://i.loli.net/2018/09/11/5b97dddb4e407.png) -->
+A lightweight Android library for visible and invisible image watermarks. [中文版本](./README-CN.md)
 
-# Download Library 
+![AndroidWM](./images/logo.svg)
 
-### Gradle:
-For __androidWM__ supports the invisible digital watermarks (package size: 1Mb):
+## Installation
 
-```gradle
-implementation 'com.huangyz0918:androidwm:0.2.3'
-```
+Version 0.3.0 keeps both Maven coordinates and Java packages. Both artifacts require Android 7.0 (`minSdk 24`), `compileSdk 37` and AGP 9.1.0 or later. Check your minimum supported Android version before upgrading.
 
-For __androidWM-light__ only supports the visible watermarks (package size: 28Kb):
+Add the public AndroidWM Maven repository in `settings.gradle` or `settings.gradle.kts`. No JCenter or access token is needed.
 
 ```gradle
-implementation 'com.huangyz0918:androidwm-light:0.1.2'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://raw.githubusercontent.com/huangyz0918/AndroidWM/maven/")
+            content { includeGroup("com.huangyz0918") }
+        }
+    }
+}
 ```
+
+Choose one dependency in your app module. The full library (`com.watermark.androidwm`) supports visible and invisible LSB watermarks. The light library (`com.watermark.androidwm_light`) supports visible watermarks only and has no native code.
+
+```gradle
+dependencies {
+    implementation("com.huangyz0918:androidwm:0.3.0")
+    // implementation("com.huangyz0918:androidwm-light:0.3.0")
+}
+```
+
+Examples below use the full library. Light keeps the original dimensions and omits `setOrigin`. Full scales the longer side to 1024 pixels by default. Use `WatermarkBuilder.create(context, bitmap, false)` to preserve the original dimensions.
+
+[Build, test and release instructions](./BUILDING.md)
 
 # Quick Start
 ### Build a Watermark
@@ -106,16 +121,14 @@ The background loaded in `WatermarkBuilder` can be created from resources or `Im
 ```java
     WatermarkBuilder
             .create(this, backgroundImageView) // .create(this, R.drawable.background)
-            .getWatermark()
+            .getWatermark();
 ```
 
 If you didn't load a watermark ,the default value is as the same as background, nothing will be changed.
 
 ### Invisible Watermarks (beta)
 
-In this library, we also support the invisible watermark and the detection of them. We can use two ways to build an invisible watermark: the LSB (spatial domain) and the wavelet transform (Frequency domain). All you need to do is to use a boolean (isLSB) to distinguish them. __(PS. the watermark in frequency domain is under developing)__
-
-You can create a new invisible watermark by the `WatermarkBuilder`'s `.setInvisibleWMListener`:
+Pass `true` for LSB watermarks. Save the bitmap returned by the callback as PNG at its original dimensions. Resizing or JPEG compression can damage the watermark. Frequency-domain support (`false`) remains unfinished.
 
 ```java
      WatermarkBuilder
@@ -135,14 +148,13 @@ You can create a new invisible watermark by the `WatermarkBuilder`'s `.setInvisi
                 }
             });
 ```
-The first paramter of `setInvisibleWMListener` is `isLSB`, if false, the invisible algorithm will change to the frequency domain. 
 
-To detect the invisible watermark, you can use `WatermarkDetector`, you need to put a boolean parameter in `.create` method, since we have two kinds of invisible watermarks, if `isLSB` is true, the detector can detect LSB watermarks, if not, the detector can detect the watermarks in the frequency domain.
+Use `WatermarkDetector.create(inputBitmap, true)` to detect the LSB watermark.
 
 ```java
      WatermarkDetector
             .create(inputBitmap, true)
-            .detect(false, new DetectFinishListener() {
+            .detect(new DetectFinishListener() {
                 @Override
                 public void onSuccess(DetectionReturnValue returnValue) {
                        Bitmap watermarkImage = returnValue.getWatermarkBitmap();

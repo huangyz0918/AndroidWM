@@ -1,0 +1,110 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.huangyz0918",
+    "module": "androidwm",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "androidwm-0.3.0.aar",
+          "url": "androidwm-0.3.0.aar",
+          "size": 903426,
+          "sha512": "031899b43269326b6673511274569f965394f6a8b7f83b076e807c3431ef5f090bbb40b97ff5354868c81c67fbc34fcb733500275caec769cd65d0166c1c659a",
+          "sha256": "5c7aa76d5ce89c7ea14e1e6ed2ebe213581638612a20687692ca4a86cc65031d",
+          "sha1": "bd84cdde407a09aeaa4347d69e0643c487dd346a",
+          "md5": "5660e7460d1674107a842c503c09e5d8"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "com.jakewharton.timber",
+          "module": "timber",
+          "version": {
+            "requires": "5.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "androidwm-0.3.0.aar",
+          "url": "androidwm-0.3.0.aar",
+          "size": 903426,
+          "sha512": "031899b43269326b6673511274569f965394f6a8b7f83b076e807c3431ef5f090bbb40b97ff5354868c81c67fbc34fcb733500275caec769cd65d0166c1c659a",
+          "sha256": "5c7aa76d5ce89c7ea14e1e6ed2ebe213581638612a20687692ca4a86cc65031d",
+          "sha1": "bd84cdde407a09aeaa4347d69e0643c487dd346a",
+          "md5": "5660e7460d1674107a842c503c09e5d8"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "androidwm-0.3.0-sources.jar",
+          "url": "androidwm-0.3.0-sources.jar",
+          "size": 30539,
+          "sha512": "ff63136a9d6eac64a12db8ed8a58745266b13914de192f6c3a6faf297b68090a3a635ca4071a0935da8baa8b319d2d3c1c687f0c6fe8047e0aaca864657113e1",
+          "sha256": "de4f7f0efd0e90607c9c0c95e19d9bd32e4b5aa81064667047da7296ad75db45",
+          "sha1": "b57bf1d7b0bd4ff2e38f5812094a8ed4d7580d00",
+          "md5": "ae9ab474a8ab7a44000483492e30e721"
+        }
+      ]
+    }
+  ]
+}

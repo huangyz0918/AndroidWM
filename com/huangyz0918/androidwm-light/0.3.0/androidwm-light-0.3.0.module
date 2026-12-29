@@ -1,0 +1,110 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.huangyz0918",
+    "module": "androidwm-light",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "androidwm-light-0.3.0.aar",
+          "url": "androidwm-light-0.3.0.aar",
+          "size": 13294,
+          "sha512": "156b92b2e5a052a8ea3c5e54d8fb2841679cb5e6b2bebb0bde97937a23bee640c133151ebd46c0becb6991c52dca9fc9a47949d8a5353a5f6652b6a11586a702",
+          "sha256": "8e9d4afc084dc70a1fe9b201200694b6e930b748c9cb0038c0e6c46b83277640",
+          "sha1": "ba31f093f6725d5a341ec8fceac010a304320bae",
+          "md5": "5e5b28f9393368cd17baa663f8c9016c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "com.jakewharton.timber",
+          "module": "timber",
+          "version": {
+            "requires": "5.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "androidwm-light-0.3.0.aar",
+          "url": "androidwm-light-0.3.0.aar",
+          "size": 13294,
+          "sha512": "156b92b2e5a052a8ea3c5e54d8fb2841679cb5e6b2bebb0bde97937a23bee640c133151ebd46c0becb6991c52dca9fc9a47949d8a5353a5f6652b6a11586a702",
+          "sha256": "8e9d4afc084dc70a1fe9b201200694b6e930b748c9cb0038c0e6c46b83277640",
+          "sha1": "ba31f093f6725d5a341ec8fceac010a304320bae",
+          "md5": "5e5b28f9393368cd17baa663f8c9016c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "androidwm-light-0.3.0-sources.jar",
+          "url": "androidwm-light-0.3.0-sources.jar",
+          "size": 11124,
+          "sha512": "763fd3f9898caee880d7a110327e1590e4d77afdbbeb970917ccf6ac68780f5085ed04a5178e8484e3565ee6188fb2fb27c52711aaaaabc22c4699562311b995",
+          "sha256": "2edf604377ecbc1ed49e4e64b5b1b541adaea6e0a039da22d0c10c65f37e1eb4",
+          "sha1": "03fa2ff27045ac544f52e8939bc58db86ede7656",
+          "md5": "8845cf89a07d530c28cb8f85107eea94"
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,9 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;4.4.5"
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools platforms;android-37.0 build-tools;37.0.0 ndk;30.0.16248370 cmake;4.4.5
       - name: Check, assemble and stage Maven publications
         run: ./gradlew check assembleRelease assembleDebugAndroidTest publish
       - name: Check 16 KB alignment
@@ -31,7 +33,11 @@ jobs:
           "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 sample/build/outputs/apk/release/*.apk
           for abi in arm64-v8a x86_64; do
             unzip -p androidwm/build/outputs/aar/androidwm-release.aar "jni/$abi/libWatermark.so" > "$RUNNER_TEMP/$abi.so"
-            readelf -lW "$RUNNER_TEMP/$abi.so" | awk '$1 == "LOAD" { n++; if (length($NF) < 6 || (length($NF) == 6 && $NF < "0x4000")) exit 1 } END { if (!n) exit 1 }'
+            alignments=$(readelf -lW "$RUNNER_TEMP/$abi.so" | awk '$1 == "LOAD" { print $NF }')
+            test -n "$alignments"
+            for alignment in $alignments; do
+              (( alignment >= 16384 ))
+            done
           done
       - name: Enable KVM
         run: |

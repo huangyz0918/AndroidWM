@@ -84,7 +84,7 @@ jobs:
             git switch --orphan maven
           fi
           for module in androidwm androidwm-light; do
-            dest="com/huangyz0918/$module/$VERSION"
+            dest="io/github/huangyz0918/$module/$VERSION"
             test -s "staging/$dest/$module-$VERSION.aar"
             test -s "staging/$dest/$module-$VERSION.pom"
             if [[ -d "$dest" ]]; then
@@ -106,6 +106,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir assets
-          cp com/huangyz0918/*/"$VERSION"/*.{aar,pom,module,jar} assets/
+          cp io/github/huangyz0918/*/"$VERSION"/*.{aar,pom,module,jar} assets/
           (cd assets && sha256sum * > SHA256SUMS)
           gh release create "$GITHUB_REF_NAME" assets/* --verify-tag --title "AndroidWM $VERSION" --generate-notes
